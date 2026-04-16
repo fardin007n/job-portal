@@ -7,15 +7,19 @@ import * as Sentry from "@sentry/node";
 import { clerkWbhooks } from "./controllers/webhooks.js";
 
 const app = express();
-try {
-  await connectDB();
-} catch (error) {
-  console.error("Database connection failed:", error.message);
-  process.exit(1);
-}
 
 // middleware
 app.use(cors());
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error("Database connection failed:", error.message);
+    res.status(500).json({ success: false, message: "Database connection failed" });
+  }
+});
+app.post("/webhooks", express.raw({ type: "application/json" }), clerkWbhooks);
 app.use(express.json());
 
 // Routes
@@ -26,14 +30,13 @@ app.get("/debug-sentry", function mainHandler(req, res) {
   throw new Error("My first Sentry error!");
 });
 
-app.post('/webhooks', clerkWbhooks)
-
-
-// server start
-const PORT = process.env.PORT || 5000;
-
 Sentry.setupExpressErrorHandler(app);
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
+
+export default app;

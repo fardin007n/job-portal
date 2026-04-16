@@ -1,8 +1,13 @@
 import mongoose from "mongoose";
 
 // Function to connect the MongoDB database.
+let isConnected = false;
 
 const connectDB = async () => {
+  if (isConnected) {
+    return mongoose.connection;
+  }
+
   const mongoUri = process.env.MONGODB_URI?.trim();
 
   if (!mongoUri) {
@@ -15,7 +20,9 @@ const connectDB = async () => {
     serverSelectionTimeoutMS: 5000,
   });
 
+  isConnected = true;
   console.log("Database connected");
+  return mongoose.connection;
 };
 
 export default connectDB;
