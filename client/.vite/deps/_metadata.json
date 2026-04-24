@@ -1,79 +1,79 @@
 {
-  "hash": "bfa9d72f",
-  "configHash": "17045ba9",
+  "hash": "7fff47b6",
+  "configHash": "c23678b3",
   "lockfileHash": "19de7947",
-  "browserHash": "cb3c42d1",
+  "browserHash": "41b233a4",
   "optimized": {
     "@clerk/clerk-react": {
       "src": "../../node_modules/@clerk/clerk-react/dist/index.mjs",
       "file": "@clerk_clerk-react.js",
-      "fileHash": "d85845f0",
+      "fileHash": "05e4b329",
       "needsInterop": false
     },
     "axios": {
       "src": "../../node_modules/axios/index.js",
       "file": "axios.js",
-      "fileHash": "5020d390",
+      "fileHash": "eecfb2ce",
       "needsInterop": false
     },
     "k-convert": {
       "src": "../../node_modules/k-convert/index.js",
       "file": "k-convert.js",
-      "fileHash": "4a57dcca",
+      "fileHash": "3016df45",
       "needsInterop": true
     },
     "moment": {
       "src": "../../node_modules/moment/dist/moment.js",
       "file": "moment.js",
-      "fileHash": "04063717",
+      "fileHash": "e5861141",
       "needsInterop": false
     },
     "quill": {
       "src": "../../node_modules/quill/quill.js",
       "file": "quill.js",
-      "fileHash": "5e2b1b39",
+      "fileHash": "b215c419",
       "needsInterop": false
     },
     "react-dom": {
       "src": "../../node_modules/react-dom/index.js",
       "file": "react-dom.js",
-      "fileHash": "ad5f4314",
+      "fileHash": "62e21fda",
       "needsInterop": true
     },
     "react-dom/client": {
       "src": "../../node_modules/react-dom/client.js",
       "file": "react-dom_client.js",
-      "fileHash": "94cf565b",
+      "fileHash": "19a81fa9",
       "needsInterop": true
     },
     "react-router-dom": {
       "src": "../../node_modules/react-router-dom/dist/index.mjs",
       "file": "react-router-dom.js",
-      "fileHash": "d2493602",
+      "fileHash": "2f5828d3",
       "needsInterop": false
     },
     "react-toastify": {
       "src": "../../node_modules/react-toastify/dist/index.mjs",
       "file": "react-toastify.js",
-      "fileHash": "8958959e",
+      "fileHash": "2c6f6b43",
       "needsInterop": false
     },
     "react": {
       "src": "../../node_modules/react/index.js",
       "file": "react.js",
-      "fileHash": "43bb8583",
+      "fileHash": "340f5d3d",
       "needsInterop": true
     },
     "react/jsx-dev-runtime": {
       "src": "../../node_modules/react/jsx-dev-runtime.js",
       "file": "react_jsx-dev-runtime.js",
-      "fileHash": "343b1fa0",
+      "fileHash": "2c3f187b",
       "needsInterop": true
     },
     "react/jsx-runtime": {
       "src": "../../node_modules/react/jsx-runtime.js",
       "file": "react_jsx-runtime.js",
-      "fileHash": "938b6c55",
+      "fileHash": "37a91a08",
       "needsInterop": true
     }
   },
