@@ -1,0 +1,86 @@
+{
+  "hash": "bfa9d72f",
+  "configHash": "17045ba9",
+  "lockfileHash": "19de7947",
+  "browserHash": "cb3c42d1",
+  "optimized": {
+    "@clerk/clerk-react": {
+      "src": "../../node_modules/@clerk/clerk-react/dist/index.mjs",
+      "file": "@clerk_clerk-react.js",
+      "fileHash": "d85845f0",
+      "needsInterop": false
+    },
+    "axios": {
+      "src": "../../node_modules/axios/index.js",
+      "file": "axios.js",
+      "fileHash": "5020d390",
+      "needsInterop": false
+    },
+    "k-convert": {
+      "src": "../../node_modules/k-convert/index.js",
+      "file": "k-convert.js",
+      "fileHash": "4a57dcca",
+      "needsInterop": true
+    },
+    "moment": {
+      "src": "../../node_modules/moment/dist/moment.js",
+      "file": "moment.js",
+      "fileHash": "04063717",
+      "needsInterop": false
+    },
+    "quill": {
+      "src": "../../node_modules/quill/quill.js",
+      "file": "quill.js",
+      "fileHash": "5e2b1b39",
+      "needsInterop": false
+    },
+    "react-dom": {
+      "src": "../../node_modules/react-dom/index.js",
+      "file": "react-dom.js",
+      "fileHash": "ad5f4314",
+      "needsInterop": true
+    },
+    "react-dom/client": {
+      "src": "../../node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "94cf565b",
+      "needsInterop": true
+    },
+    "react-router-dom": {
+      "src": "../../node_modules/react-router-dom/dist/index.mjs",
+      "file": "react-router-dom.js",
+      "fileHash": "d2493602",
+      "needsInterop": false
+    },
+    "react-toastify": {
+      "src": "../../node_modules/react-toastify/dist/index.mjs",
+      "file": "react-toastify.js",
+      "fileHash": "8958959e",
+      "needsInterop": false
+    },
+    "react": {
+      "src": "../../node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "43bb8583",
+      "needsInterop": true
+    },
+    "react/jsx-dev-runtime": {
+      "src": "../../node_modules/react/jsx-dev-runtime.js",
+      "file": "react_jsx-dev-runtime.js",
+      "fileHash": "343b1fa0",
+      "needsInterop": true
+    },
+    "react/jsx-runtime": {
+      "src": "../../node_modules/react/jsx-runtime.js",
+      "file": "react_jsx-runtime.js",
+      "fileHash": "938b6c55",
+      "needsInterop": true
+    }
+  },
+  "chunks": {
+    "chunk-YKewjYmz": {
+      "file": "chunk-YKewjYmz.js",
+      "isDynamicEntry": false
+    }
+  }
+}

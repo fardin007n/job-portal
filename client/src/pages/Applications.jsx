@@ -1,14 +1,59 @@
-import React, {useState} from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
-import { assets, jobsApplied as jobsAppliedData } from '../assets/assets'
+import { assets } from '../assets/assets'
 import moment from 'moment'
+import { AppContext } from '../context/AppContext'
+import { useAuth, useUser } from '@clerk/clerk-react'
+import axios from 'axios'
+import { toast } from 'react-toastify'
 
 const Applications = () => {
+
+  const { user } = useUser()
+  const { getToken } = useAuth()
  
   const [isEdit, setIsEdit] = useState(false)
   const [resume, setResume] = useState(null)
-  const [jobsApplied] = useState(jobsAppliedData);
+  const { backendUrl, userData, userApplications, fetchUserData, fetchUserApplications } = useContext(AppContext)
+
+  const updateResume = async () => {
+    try {
+      if (!resume) {
+        toast.error('Please select a resume first')
+        return
+      }
+
+      const formData = new FormData()
+      formData.append('resume', resume)
+
+      const token = await getToken()
+
+      const { data } = await axios.post(
+        backendUrl + '/api/users/update-resume',
+        formData,
+        { headers: { Authorization: `Bearer ${token}` } }
+      )
+
+      if (data.success) {
+        toast.success(data.message)
+        await fetchUserData()
+      } else {
+        toast.error(data.message)
+      }
+    } catch (error) {
+      toast.error(error.message)
+    }
+
+    setIsEdit(false)
+    setResume(null)
+  }
+
+  useEffect(() => {
+    if(user) {
+      fetchUserApplications()
+    }
+  }, [user])
 
   return (
     <>
@@ -18,13 +63,14 @@ const Applications = () => {
       <div className='flex gap-2 mb-6 mt-3'>
 
         {
-          isEdit ? <>
+          isEdit || userData && userData.resume === ""
+           ?<>
                   <label className='flex items-center' htmlFor="resumeUpload">
-                    <p className='bg-blue-100 text-blue-600 px-4 py-2 rounded-lg mr-2'>Select Resume</p>
+                    <p className='bg-blue-100 text-blue-600 px-4 py-2 rounded-lg mr-2'>{resume ? resume.name :"Select Resume"}</p>
                     <input id = 'resumeUpload' onChange = {e => setResume(e.target.files[0])} accept = 'application/pdf' type="file" hidden/>
                     <img src={assets.profile_upload_icon} alt="" />
                   </label>
-                  <button onClick = {e=>setIsEdit(false)}  className='bg-green-100 border border-green-400 rounded-lg px-4 py-2'>
+                  <button onClick = {updateResume}  className='bg-green-100 border border-green-400 rounded-lg px-4 py-2'>
                     Save
                   </button>
                  
@@ -32,7 +78,7 @@ const Applications = () => {
                  </>
           : <div className='flex gap-2'>
             <p className='bg-blue-100 text-blue-600 px-4 py-2 rounded-lg'>
-              {resume ? resume.name : 'Resume'}
+              {resume ? resume.name : userData?.resume ? 'Resume Uploaded' : 'Resume'}
             </p>
             <button onClick = {() => setIsEdit(true)}className='text-gray-500 border border-gray-300 rounded-lg px-4 py-2'>
               Edit
@@ -54,16 +100,16 @@ const Applications = () => {
           </tr>
         </thead>
           <tbody>
-            {jobsApplied.map((job,index) => (
+            {userApplications.map((job,index) => (
               <tr key={index} className='text-gray-700'>
                 <td className='px-4 py-3 border-b border-gray-200'>
                   <div className='flex items-center gap-3'>
-                    <img className='w-8 h-8 shrink-0' src={job.logo} alt="" />
-                    <span>{job.company}</span>
+                    <img className='w-8 h-8 shrink-0' src={job.logo || job.companyId?.image} alt="" />
+                    <span>{job.company || job.companyId?.name}</span>
                   </div>
                 </td>
-                <td className='px-4 py-3 border-b border-gray-200'>{job.title}</td>
-                <td className='px-4 py-3 border-b border-gray-200'>{job.location}</td>
+                <td className='px-4 py-3 border-b border-gray-200'>{job.title || job.jobId?.title}</td>
+                <td className='px-4 py-3 border-b border-gray-200'>{job.location || job.jobId?.location}</td>
                 <td className='px-4 py-3 border-b border-gray-200 max-sm:hidden'>{moment(job.date).format('ll')}</td>
                 <td className='px-4 py-3 border-b border-gray-200'>
                   <span className={`${job.status === 'Accepted' ? 'bg-green-100': job.status === 'Rejected' ? 'bg-red-100' : 'bg-blue-100'} px-4 py-1.5 rounded `}>
@@ -73,6 +119,13 @@ const Applications = () => {
                 </tr>
               
             ))}
+            {userApplications.length === 0 && (
+              <tr>
+                <td colSpan="5" className='px-4 py-6 text-center text-gray-500'>
+                  No applied jobs found.
+                </td>
+              </tr>
+            )}
           </tbody>
       </table>
       </div>
