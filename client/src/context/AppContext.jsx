@@ -6,7 +6,7 @@ import { useAuth, useUser } from "@clerk/clerk-react";
 export const AppContext = createContext();
 
 export const AppContextProvider = (props) => {
-  const backendUrl = import.meta.env.VITE_BACKEND_URL;
+  const backendUrl = import.meta.env.VITE_BACKEND_URL?.trim();
 
   const { user } = useUser();
   const { getToken } = useAuth();
@@ -23,6 +23,18 @@ export const AppContextProvider = (props) => {
   const [userData, setUserData] = useState(null);
   const [userApplications, setUserApplications] = useState([]);
 
+  const getApiErrorMessage = (error) => {
+    if (error?.response?.data?.message) {
+      return error.response.data.message;
+    }
+
+    if (error?.code === "ERR_NETWORK") {
+      return "Backend server se connection nahi ho pa raha. Server start karke phir try karo.";
+    }
+
+    return error.message;
+  };
+
   //function to fwtch job
   const fetchJobs = async () => {
     try {
@@ -35,7 +47,7 @@ export const AppContextProvider = (props) => {
         toast.error(data.message);
       }
     } catch (error) {
-      toast.error(error.message);
+      toast.error(getApiErrorMessage(error));
     }
   };
 
@@ -52,7 +64,7 @@ export const AppContextProvider = (props) => {
         toast.error(data.message);
       }
     } catch (error) {
-      toast.error(error.message);
+      toast.error(getApiErrorMessage(error));
     }
   };
 
@@ -70,7 +82,7 @@ export const AppContextProvider = (props) => {
         setUserData(data.user);
       } else toast.error(data.message);
     } catch (error) {
-      toast.error(error.message);
+      toast.error(getApiErrorMessage(error));
     }
   };
 
@@ -88,7 +100,7 @@ export const AppContextProvider = (props) => {
         toast.error(data.message);
       }
     } catch (error) {
-      toast.error(error.message);
+      toast.error(getApiErrorMessage(error));
     }
   };
 

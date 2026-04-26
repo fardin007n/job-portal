@@ -1,4 +1,4 @@
-# Job Portal
+# CareerStack
 
 A full-stack job portal application where candidates can discover and apply for jobs, while recruiters can register companies, publish openings, and manage incoming applications from a dedicated dashboard.
 
@@ -221,4 +221,3 @@ VITE_BACKEND_URL=https://job-portal-server-three-psi.vercel.app
 ## Author
 
 Built by Fardin Ahmad.
-

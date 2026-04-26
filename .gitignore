@@ -1,4 +1,8 @@
-node_modulesnode_modules/
+node_modules/
+client/node_modules/
+server/node_modules/
+client/.vite/
+client/dist/
 .env
 .env.*
 client/.env

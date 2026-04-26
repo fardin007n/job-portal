@@ -16,7 +16,12 @@ const Navbar = () => {
   return (
     <div className='shadow py-4'>
       <div className='container px-4 2xl:px-20 mx-auto flex justify-between items-center'>
-      <img onClick={() => navigate('/')} className='cursor-pointer' src={assets.logo} alt='' />
+      <img
+        onClick={() => navigate('/')}
+        className='h-14 w-auto max-w-[260px] object-contain cursor-pointer max-sm:h-11 max-sm:max-w-[190px]'
+        src={assets.logo}
+        alt='CareerStack logo'
+      />
       {
         user
         ?<div className='flex items-center gap-3'>

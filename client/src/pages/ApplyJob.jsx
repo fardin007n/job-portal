@@ -93,10 +93,8 @@ if (data.success) {
   }
 
   useEffect(()=>{
-    if(jobs.length > 0 ) {
-       fetchJob()
-    }
-  },[id,jobs])
+    fetchJob()
+  },[id])
 
   useEffect(() => {
     if (JobData) {

@@ -33,9 +33,9 @@ navigate('/dashboard/manage-job' )
         <div className="px-5 flex justify-between items-center">
           <img
             onClick={(e) => navigate("/")}
-            className="max-sm:w-32 cursor-pointer"
+            className="h-12 w-auto max-w-[250px] object-contain cursor-pointer max-sm:h-10 max-sm:max-w-[180px]"
             src={assets.logo}
-            alt=""
+            alt="CareerStack logo"
           />
             {companyData && (
                 <div className="flex items-center gap-3">
